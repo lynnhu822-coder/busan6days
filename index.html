@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>釜山六天五夜 12/1–12/6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff;
+    --paper-2:#f7f6f3;
+    --ink:#232323;
+    --ink-soft:#5c5c5c;
+    --accent:#5b6f52;
+    --accent-dark:#42513c;
+    --line:rgba(0,0,0,0.1);
+    --highlight:#eef1e9;
+    --gold:#e3d19a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.7;
+  }
+  h1,h2,h3{ font-family:'Noto Sans TC', sans-serif; }
+  .hand{ font-family:'Caveat', cursive; }
+  a{color:var(--accent-dark);}
+
+  .tape{ display:none; }
+
+  /* ---------- STICKY NAV ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink); color:var(--paper);
+    display:flex; gap:6px; overflow-x:auto;
+    padding:10px 14px; white-space:nowrap;
+    -webkit-overflow-scrolling:touch;
+  }
+  .topnav::-webkit-scrollbar{ display:none; }
+  .topnav a{
+    color:var(--paper); text-decoration:none; font-size:12.5px; font-weight:700;
+    padding:6px 12px; border:1px solid rgba(242,233,216,0.4); border-radius:20px;
+    flex:none;
+  }
+  .topnav a:hover{ background:rgba(242,233,216,0.15); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:70vh;
+    display:flex; align-items:flex-end; overflow:hidden; color:#fffaf0;
+  }
+  .hero-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center; z-index:0; }
+  .hero-bg.mobile-bg{ display:none; }
+  .hero::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,15,10,0.05) 0%, rgba(20,15,10,0.2) 45%, rgba(20,15,10,0.78) 100%);
+    z-index:1;
+  }
+  .hero-content{ position:relative; z-index:2; padding:32px 24px 44px; width:100%; text-align:center; }
+  .hero-content-mobile{ display:none; }
+  .hero .eyebrow{ letter-spacing:0.25em; font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:10px; font-weight:700; }
+  .hero h1{ font-size:clamp(26px,6.5vw,44px); font-weight:900; margin:0 0 8px; line-height:1.3; text-shadow:0 2px 12px rgba(0,0,0,0.35); }
+  .hero .hand-line{ font-family:'Caveat', cursive; font-size:clamp(20px,4vw,26px); color:var(--gold); display:block; margin-top:2px; }
+  .hero p{ font-size:13.5px; color:#f2e9d8; max-width:440px; margin:10px auto 0; }
+  @media (max-width:640px){
+    .hero-bg.desktop-bg{ display:none; } .hero-bg.mobile-bg{ display:block; object-position:center 15%; } .hero{ min-height:66vh; }
+    .hero-content{ display:none; }
+    .hero-content-mobile{ display:block; position:absolute; inset:0; z-index:2; }
+    .busan-block{ position:absolute; left:16px; top:32px; display:flex; flex-direction:column; }
+    .busan-vertical{ display:flex; flex-direction:column; font-family:'Playfair Display',serif; font-weight:900; font-size:15vw; line-height:0.82; color:#fffaf0; text-shadow:0 2px 16px rgba(0,0,0,0.45); }
+    .busan-date{ margin-top:10px; font-size:11px; letter-spacing:0.22em; color:var(--gold); font-family:'Noto Sans TC',sans-serif; }
+    .hero-quote{ position:absolute; right:22px; left:22px; bottom:80px; text-align:right; font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:17px; line-height:1.45; color:#fffaf0; text-shadow:0 2px 10px rgba(0,0,0,0.45); }
+  }
+
+  section{ padding:40px 18px; max-width:900px; margin:0 auto; }
+  .section-head{ text-align:center; margin-bottom:26px; }
+  .section-head .tag{ display:inline-block; font-family:'Caveat',cursive; font-size:18px; font-weight:700; color:var(--accent-dark); }
+  .section-head h2{ font-size:clamp(21px,3vw,28px); margin:4px 0 0; font-weight:900; }
+
+  .band{ padding-top:4px; padding-bottom:4px; }
+  .band-cream{ background:#ffffff; }
+  .band-olive{ background:#f7f6f3; }
+  .band-red{ background:#fbfaf7; }
+  .band-teal{ background:#f5f6f4; }
+
+  /* ---------- HOTEL CAROUSEL ---------- */
+  .hotel-card{
+    background:#ffffff; border:1px solid var(--line);
+    padding:14px 14px 18px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .img-slot{
+    aspect-ratio:4/3; background:repeating-linear-gradient(135deg, #efe4d0, #efe4d0 8px, #f7f0e0 8px, #f7f0e0 16px);
+    border:1px solid #e2d4ae; display:flex; align-items:center; justify-content:center;
+    color:#a9927a; font-size:12.5px; text-align:center; padding:12px; margin-bottom:12px;
+  }
+  .hotel-body{ padding:0 4px 4px; flex:1; display:flex; flex-direction:column; }
+  .hotel-body h3{ font-size:17px; margin:0 0 6px; font-weight:700; }
+  .status{ display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; margin-bottom:10px; width:fit-content; }
+  .status.open{ background:#dde8d3; color:var(--accent-dark); }
+  .status.check{ background:#f6e4c4; color:#8a5a1f; }
+  .status.closed{ background:#f2d9d2; color:var(--accent-dark); }
+  .hotel-body p{ font-size:15px; margin:0 0 8px; color:#5c4d38; }
+  .hotel-body .feat{ font-size:12.5px; color:var(--accent-dark); font-weight:700; }
+  .hotel-body a.link{ margin-top:auto; font-size:12.5px; color:var(--accent); }
+
+  .carousel{ max-width:400px; margin:0 auto; position:relative; }
+  .carousel-track{ overflow:hidden; }
+  .carousel-slides{ display:flex; transition:transform 0.3s ease; }
+  .carousel-slides .hotel-card{ flex:0 0 100%; }
+  .carousel-nav{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
+  .carousel-btn{ width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:#ffffff; cursor:pointer; font-size:14px; color:var(--ink); display:flex; align-items:center; justify-content:center; }
+  .carousel-btn:hover{ background:var(--highlight); }
+  .carousel-count{ font-family:'Caveat',cursive; font-size:18px; color:var(--accent-dark); min-width:40px; text-align:center; }
+
+  /* ---------- NOTE CARDS (map legend / notes / apps) ---------- */
+  .note-grid{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .note-card{ background:#ffffff; border:1px solid var(--line); padding:0; overflow:hidden; }
+  .note-card summary{
+    list-style:none; cursor:pointer; padding:14px 18px;
+    font-size:16px; color:var(--accent-dark); font-weight:700;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .note-card summary::-webkit-details-marker{ display:none; }
+  .note-card summary::after{
+    content:'+'; font-size:18px; font-weight:400; color:var(--ink-soft); margin-left:10px;
+  }
+  .note-card[open] summary::after{ content:'−'; }
+  .note-card[open] summary{ border-bottom:1px solid var(--line); }
+  .note-card .card-body{ padding:14px 18px 16px; }
+  .note-card h4{ margin:0 0 8px; font-size:16px; color:var(--accent-dark); font-weight:700; }
+  .note-card p, .note-card li{ font-size:15px; color:#5c4d38; }
+  .note-card ul{ margin:0; padding-left:16px; }
+  .pocket-group-label{ font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:0.04em; margin:12px 0 4px; }
+  .pocket-group-label:first-child{ margin-top:0; }
+  .used-item, .used-item a{ color:#b0a894; }
+
+  .app-card{ text-align:left; }
+  .app-icon{ width:40px; height:40px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-size:18px; color:#fff; border:2px solid var(--ink); }
+  .app-head{ display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+  .app-card h4{ margin:0; }
+  .app-card p{ margin:8px 0 10px; }
+  .store-btn{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink); border:1.5px solid var(--ink); padding:5px 12px; text-decoration:none; }
+  .store-btn:hover{ background:var(--highlight); }
+  .store-btn.disabled{ color:#a9927a; border-style:dashed; border-color:#a9927a; }
+
+  /* ---------- ITINERARY (tabs) ---------- */
+  .day-tabs{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:22px; -webkit-overflow-scrolling:touch; }
+  .day-tab-btn{
+    flex:none; font-family:'Noto Sans TC',sans-serif; font-weight:700; font-size:13px;
+    background:#ffffff; border:2px solid var(--ink); padding:8px 14px; cursor:pointer; color:var(--ink);
+  }
+  .day-tab-btn.active{ background:var(--accent); color:#fffaf0; }
+  .day-panel{ display:none; }
+  .day-panel.active{ display:block; }
+  .day{ background:#ffffff; border:1px solid var(--line); padding:20px 20px 12px; }
+  .day h3{ margin:0 0 2px; font-size:18px; font-weight:900; color:var(--accent-dark); }
+  .day-photo{ width:100%; aspect-ratio:16/9; object-fit:cover; margin:10px 0 14px; border:1px solid var(--line); }
+  .day .tagline{ font-size:14px; color:var(--ink-soft); margin-bottom:4px; }
+  .day .date{ font-family:'Caveat',cursive; font-size:16px; color:var(--accent); margin-bottom:12px; }
+  .stop{ display:grid; grid-template-columns:64px 1fr; gap:12px; padding:10px 0; border-top:1px dashed var(--line); }
+  .stop:first-of-type{ border-top:none; }
+  .stop .time{ font-size:13.5px; color:var(--accent-dark); font-weight:700; padding-top:2px; }
+  .stop .name{ font-weight:700; font-size:16px; color:var(--ink); }
+  .stop .note{ font-size:14.5px; color:#6b5c46; margin-top:2px; }
+  .stop .note.warn{ color:var(--accent-dark); font-weight:700; }
+
+  /* ---------- BUDGET ---------- */
+  table{ width:100%; border-collapse:collapse; font-size:15px; background:#ffffff; }
+  th,td{ padding:10px 10px; border-bottom:1px dashed var(--line); text-align:left; }
+  th{ font-weight:700; color:var(--accent-dark); font-size:13.5px; border-bottom:2px solid var(--ink); }
+  tr:last-child td{ border-bottom:none; }
+  .budget-note{ font-size:13.5px; color:#6b5c46; margin-top:14px; }
+  .totalbar{ margin-top:20px; background:var(--paper-2); border:1px solid var(--line); color:var(--ink); padding:14px 18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:15px; }
+  .totalbar b{ font-family:'Caveat',cursive; font-size:22px; color:var(--accent-dark); }
+
+  /* ---------- NAVER MAP STEPS ---------- */
+  .steps{ counter-reset:step; }
+  .step{ display:flex; gap:14px; padding:14px 0; border-top:1px dashed var(--line); }
+  .step:first-child{ border-top:none; }
+  .step .num{ counter-increment:step; flex:none; width:28px; height:28px; border-radius:50%; background:var(--highlight); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; color:var(--ink); }
+  .step .num::before{ content: counter(step); }
+  .step .txt h4{ margin:0 0 4px; font-size:15.5px; color:var(--accent-dark); font-weight:700; }
+  .step .txt p{ margin:0; font-size:15px; color:#5c4d38; }
+
+  footer{ text-align:center; padding:32px 20px 48px; color:#8a7355; font-family:'Caveat',cursive; font-size:16px; }
+
+  .countdown-wrap{ background:var(--paper); padding:20px 0; text-align:center; }
+  .countdown-title{ font-size:12px; color:var(--ink-soft); margin-bottom:10px; }
+  .countdown-blocks{ display:flex; justify-content:center; gap:10px; }
+  .countdown-block{ display:flex; flex-direction:column; align-items:center; }
+  .countdown-block .val{
+    background:#1a1a1a; color:#ffffff;
+    font-family:'Playfair Display',serif; font-weight:900; font-size:28px;
+    width:60px; height:60px; display:flex; align-items:center; justify-content:center;
+    border-radius:4px;
+    position:relative;
+  }
+  .countdown-block .val::after{
+    content:''; position:absolute; left:0; right:0; top:50%;
+    height:1px; background:rgba(255,255,255,0.15);
+  }
+  .countdown-block .lbl{ font-size:11px; color:var(--ink-soft); margin-top:6px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="#hotels">飯店</a>
+  <a href="#map">地圖</a>
+  <a href="#itinerary">行程</a>
+  <a href="#budget">費用</a>
+  <a href="#pocketlist">口袋名單</a>
+  <a href="#notes">注意事項</a>
+  <a href="#apps">APP</a>
+</nav>
+
+<header class="hero">
+  <img class="hero-bg desktop-bg" src="https://images.unsplash.com/photo-1676290968796-daf4ea0d8526?q=80&w=1744&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="廣安里海邊">
+  <img class="hero-bg mobile-bg" src="https://images.unsplash.com/photo-1717179161513-b828131f5f93?q=80&w=654&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="廣安里海邊">
+  <div class="hero-content">
+    <div class="eyebrow">Busan Travel Diary</div>
+    <h1>釜山六天五夜<span class="hand-line">12/1（二）— 12/6（日）</span></h1>
+  </div>
+  <div class="hero-content-mobile">
+    <div class="busan-block">
+      <div class="busan-vertical"><span>B</span><span>U</span><span>S</span><span>A</span><span>N</span></div>
+      <div class="busan-date">2026/12/1—2026/12/6</div>
+    </div>
+    <div class="hero-quote">This is for all my ladies<br>who don't get hyped enough</div>
+  </div>
+</header>
+
+<div class="countdown-wrap">
+  <div class="countdown-title">沒有金山銀山，轉頭就到釜山</div>
+  <div class="countdown-blocks" id="countdownBlocks">
+    <div class="countdown-block"><div class="val" id="cdDays">--</div><div class="lbl">天</div></div>
+    <div class="countdown-block"><div class="val" id="cdHours">--</div><div class="lbl">時</div></div>
+    <div class="countdown-block"><div class="val" id="cdMins">--</div><div class="lbl">分</div></div>
+    <div class="countdown-block"><div class="val" id="cdSecs">--</div><div class="lbl">秒</div></div>
+  </div>
+</div>
+
+<div class="band band-cream">
+<section id="hotels">
+  <div class="section-head"><div class="tag">Hotel</div><h2>住宿</h2></div>
+  <div class="hotel-card" style="max-width:400px; margin:0 auto;">
+    <div class="hotel-body">
+      <span class="status open">已訂房付款・定案</span>
+      <h3>Ocean Bridge</h3>
+      <p>42, Gwanganhaebyeon-ro 278beon-gil, Minrak-dong, Suyeong-gu, Busan</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="band band-olive">
+<section id="map">
+  <div class="section-head"><div class="tag">Region Guide</div><h2>釜山區域地圖</h2></div>
+  <p style="text-align:center; font-size:14px; color:#5c5a3e; margin-top:-16px; margin-bottom:20px;">這是自己在 Google My Maps 上標的真實地圖，六個地點都有加註內容說明，可以直接互動、縮放</p>
+
+  <div style="max-width:640px; margin:0 auto; border:1px solid var(--line);">
+    <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1hcHn9Oig6j7eGbseBIHg92NBWPmV9UE&ehbc=2E312F" width="100%" height="480" style="display:block; border:0;" loading="lazy"></iframe>
+  </div>
+  <p class="budget-note" style="text-align:center;">各分區實際內容（餐廳、景點、時段）都在下面「逐日行程」的分頁籤裡；實際路線建議搭配 Naver Map 導航。</p>
+</section>
+</div>
+
+<div class="band band-cream">
+<section id="itinerary">
+  <div class="section-head"><div class="tag">Day by Day</div><h2>逐日行程</h2></div>
+
+  <div class="day-tabs" id="dayTabs">
+    <button class="day-tab-btn active" data-day="1">Day1・12/1</button>
+    <button class="day-tab-btn" data-day="2">Day2・12/2</button>
+    <button class="day-tab-btn" data-day="3">Day3・12/3</button>
+    <button class="day-tab-btn" data-day="4">Day4・12/4</button>
+    <button class="day-tab-btn" data-day="5">Day5・12/5</button>
+    <button class="day-tab-btn" data-day="6">Day6・12/6</button>
+  </div>
+
+  <div class="day-panel active" data-day="1">
+    <div class="day">
+      <h3>廣安里入住日</h3><div class="tagline">傍晚班機，晚上入住後簡單吃頓在地豬肉湯飯</div><div class="date">12/1（二）</div>
+      <img class="day-photo" src="https://images.unsplash.com/photo-1682949599169-670e28fb74d9?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Day1 廣安里海邊夜景">
+      <div class="stop"><div class="time">16:50</div><div><div class="name">台北出發</div><div class="note">傍晚班機（台北時間16:50），抵達釜山時已是晚上，這天只排入住＋簡單吃飯</div></div></div>
+      <div class="stop"><div class="time">晚上</div><div><div class="name">抵達釜山・飯店 Check-in</div><div class="note">以廣安里為據點，放行李</div></div></div>
+      <div class="stop"><div class="time">入住後</div><div><div class="name">廣安里海邊散步（視體力）</div><div class="note">熟悉環境，先看一眼廣安大橋</div></div></div>
+      <div class="stop"><div class="time">晚餐</div><div><div class="name">豬肉湯飯（數選一）</div><div class="note">수영돼지국밥／수변최고돼지국밥／광안제일돼지국밥（24h）／엄용백돼지국밥；晚抵達可優先考慮標註24h的 광안제일돼지국밥，其餘店家的營業時間出發前再確認</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-panel" data-day="2">
+    <div class="day">
+      <h3>影島</h3><div class="tagline">Momos Coffee＋白淺灘文化村＋太宗台＋Arte Museum＋海女村晚餐</div><div class="date">12/2（三）</div>
+      <img class="day-photo" src="https://cf.creatrip.com/original/blog/4898/wmmc7egnsz3q332crgq56bl8zz1nvk2k.jpeg" alt="Day2 太宗台">
+      <div class="stop"><div class="time">早餐</div><div><div class="name">로옹 브런치（Ro_ong Brunch）</div><div class="note">수영구 광안로48번길7，8:30開門，CIA廚藝學院主廚</div></div></div>
+      <div class="stop"><div class="time">上午</div><div><div class="name">過影島大橋・Momos Coffee 影島店</div><div class="note">봉래나루로160，過橋後第一個聚落，順路不繞</div></div></div>
+      <div class="stop"><div class="time">中午</div><div><div class="name">白淺灘文化村（흰여울문화마을）</div><div class="note">位於蓬萊洞跟太宗台之間的西岸，順路，沿海懸崖巷弄、影劇拍攝景點、海景咖啡廳聚集</div></div></div>
+      <div class="stop"><div class="time">下午</div><div><div class="name">太宗台</div><div class="note">燈塔、斷崖海景、環山循環列車、烤貝街</div></div></div>
+      <div class="stop"><div class="time">傍晚</div><div><div class="name">Arte Museum（아르떼뮤지엄）</div><div class="note">영도구 해양로247번길29，跟太宗台同在동삼동，順路；沉浸式媒體藝術展，10:00-20:00（最後入場19:00），平日票約22,000韓元、假日約25,000韓元</div></div></div>
+      <div class="stop"><div class="time">晚餐</div><div><div class="name">影島海女村（영도해녀촌）</div><div class="note">동삼동，離太宗台車程約9分鐘，海女現撈海鮮，生魚片、海膽拌飯，吃完再回廣安里，不用特地跑回去吃飯</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-panel" data-day="3">
+    <div class="day">
+      <h3>海雲台</h3><div class="tagline">膠囊列車＋海鮮午餐，海邊悠閒晃一天</div><div class="date">12/3（四）</div>
+      <img class="day-photo" src="https://images.unsplash.com/photo-1773809253574-df18be895f2f?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Day3 海雲台海灘">
+      <div class="stop"><div class="time">早餐</div><div><div class="name">EGG DROP 海雲台店</div><div class="note">厚蛋吐司，順路吃完再去搭膠囊列車</div></div></div>
+      <div class="stop"><div class="time">上午</div><div><div class="name">天空膠囊列車（清沙浦→尾浦）</div><div class="note warn">須提前預約，這週的票 11/3（二）07:00 開賣</div></div></div>
+      <div class="stop"><div class="time">中午</div><div><div class="name">尾浦午餐</div><div class="note">下車就在尾浦。網路介紹的尾浦餐廳多在 달맞이길62번길 這條路上：미포끝집（生魚片・海鮮，77號，11:00–02:00）、Dasot（韓式鍋飯，17號2樓，11:00–21:00）；出發前用 Naver Map 再確認</div></div></div>
+      <div class="stop"><div class="time">下午</div><div><div class="name">海雲台傳統市場・海邊散步</div><div class="note">機張 Skyline Luge 這次先不排，時間留給後面幾天</div></div></div>
+      <div class="stop"><div class="time">晚餐</div><div><div class="name">해운대암소갈비집（海雲台母牛肋排家）</div><div class="note">1964年老字號，해운대해변로333，11:30–22:00</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-panel" data-day="4">
+    <div class="day">
+      <h3>南浦洞</h3><div class="tagline">傳統市場＋松島纜車，滿滿在地感</div><div class="date">12/4（五）</div>
+      <img class="day-photo" src="https://images.unsplash.com/photo-1597409244351-79ff2d5da5ee?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Day4 자갈치市場">
+      <div class="stop"><div class="time">早餐</div><div><div class="name">Working Holiday</div><div class="note">廣安里早午餐，營業時間出發前用 Naver Map 確認</div></div></div>
+      <div class="stop"><div class="time">上午</div><div><div class="name">자갈치市場＋신동아시장</div><div class="note">兩者同一棟建築群，走路互通，不用另排交通</div></div></div>
+      <div class="stop"><div class="time">中午</div><div><div class="name">국제시장（國際市場）逛寢具店</div><div class="note">推薦選購四季被，就在자갈치附近</div></div></div>
+      <div class="stop"><div class="time">下午</div><div><div class="name">松島纜車（水晶車廂）</div><div class="note">자갈치站搭6/26/30/71路公車約20分鐘可達</div></div></div>
+      <div class="stop"><div class="time">傍晚</div><div><div class="name">BIFF廣場・南浦洞夜市小吃</div><div class="note">順路吃晚餐</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-panel" data-day="5">
+    <div class="day">
+      <h3>西面＋無人機秀</h3><div class="tagline">醫美＋購物＋부전시장，晚上回廣安里看秀</div><div class="date">12/5（六）</div>
+      <img class="day-photo" src="https://tong.visitkorea.or.kr/cms/resource/54/1571954_image2_1.jpg" alt="Day5 西面街景">
+      <div class="stop"><div class="time">早餐</div><div><div class="name">All Sunday Bagel</div><div class="note">廣安里貝果早午餐，這天要早出發，營業時間出發前用 Naver Map 確認</div></div></div>
+      <div class="stop"><div class="time">上午</div><div><div class="name">西面 醫美行程</div><div class="note">西面為診所密集區，實際診所待自行鎖定</div></div></div>
+      <div class="stop"><div class="time">中午</div><div><div class="name">西面購物</div><div class="note">順路逛街小店</div></div></div>
+      <div class="stop"><div class="time">下午</div><div><div class="name">부전시장（Bujeon Market）買阿珠媽花背心</div><div class="note">離西面很近，同一個大商圈，順路逛；西面回廣安里車程較短，比之前影島那版輕鬆</div></div></div>
+      <div class="stop"><div class="time">19:00</div><div><div class="name">無人機秀 第一場</div><div class="note">廣安里海水浴場，免費，冬季場次</div></div></div>
+      <div class="stop"><div class="time">21:00</div><div><div class="name">無人機秀 第二場（可選）</div><div class="note">同主題重播一次</div></div></div>
+    </div>
+  </div>
+
+  <div class="day-panel" data-day="6">
+    <div class="day">
+      <h3>賦歸</h3><div class="tagline">咖啡廳續攤，退房前的悠閒收尾</div><div class="date">12/6（日）</div>
+      <img class="day-photo" src="https://ak-d.tripcdn.com/images/1mi6b224x99e56aiz4BD3_R_600_400_R5_Q90.jpg?proc=source/trip" alt="Day6 廣安里咖啡廳">
+      <div class="stop"><div class="time">早餐</div><div><div class="name">쿠타팜 테라스 광안리점</div><div class="note">廣安里海邊第一排，10:00開門，正面看廣安大橋</div></div></div>
+      <div class="stop"><div class="time">上午</div><div><div class="name"><a href="https://map.naver.com/p/search/%EB%A0%88%EC%9D%B8%EC%A6%88%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">레인즈（Reins）</a>續攤</div><div class="note">수영구 민락본동로31번길65，10:00-21:00（最後點餐19:50），週三公休；換一間慢慢喝咖啡，醫美隔天不建議泡湯/汗蒸幕，這天改成靜態行程</div></div></div>
+      <div class="stop"><div class="time">中午</div><div><div class="name">退房・機動時間</div><div class="note">視航班安排最後採買</div></div></div>
+      <div class="stop"><div class="time">視航班</div><div><div class="name">機場</div><div class="note">結束行程</div></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="band band-red">
+<section id="budget">
+  <div class="section-head"><div class="tag">Budget</div><h2>費用參考</h2></div>
+  <table>
+    <tr><th>項目</th><th>參考金額</th><th>備註</th></tr>
+    <tr><td>住宿</td><td>約 11,899 TWD／人（5晚總價）</td><td>已訂房付款定案：Ocean Bridge，平均每人每晚約2,380 TWD，三人一室</td></tr>
+    <tr><td>天空膠囊列車</td><td>約 430 TWD／人</td><td>3人共乘一車廂55,000韓元換算，單程清沙浦→尾浦，需另外預約</td></tr>
+    <tr><td>松島纜車（水晶車廂）</td><td>約 520 TWD／人</td><td>來回22,000韓元換算，持 Visit Busan Pass 可免費兌換</td></tr>
+    <tr><td>汗蒸幕</td><td>約 280–710 TWD／人</td><td>12,000–30,000韓元換算，視選擇小規模或海景大型款而定</td></tr>
+    <tr><td>Arte Museum門票</td><td>約 520 TWD／人</td><td>12/2是平日，22,000韓元換算；假日票25,000韓元約590 TWD</td></tr>
+    <tr><td>餐飲（六天）</td><td>約 7,300 TWD／人</td><td>早餐/브런치約6餐＋午餐約5餐＋晚餐約6餐（含幾餐烤肉/海鮮較貴的）＋咖啡點心，抓的是中等消費、不算摳門也不算奢華的區間</td></tr>
+    <tr><td>Visit Busan Pass（BIG3，可選）</td><td>約 1,050 TWD／人</td><td>目前僅電子版可買；買了就不用再另付松島纜車等票錢，二選一</td></tr>
+    <tr><td>計程車</td><td>約 600–900 TWD／人（六天估算，取中間值750納入總計）</td><td>視實際叫車次數與塞車狀況而定</td></tr>
+    <tr><td>醫美（保養型）</td><td>視療程而定，未估，不含在總計內</td><td>基礎保養類通常比雷射/注射類便宜很多，但價位仍會因診所、項目差異大，建議直接跟診所確認報價</td></tr>
+    <tr><td>旅平險</td><td>約 300–600 TWD／人（取中間值450納入總計）</td><td>依保障內容、天數、保額不同，這是一般6天海外旅平險含基本醫療保障的粗抓區間，實際請以投保時的報價為準</td></tr>
+  </table>
+  <p class="budget-note">以上匯率抓 1 TWD ≈ 42.4 KRW 換算（查詢當下匯率），實際會隨匯率波動有些出入。</p>
+  <div class="totalbar"><span>每人總計</span><b>約 22,400 TWD</b></div>
+  <p class="budget-note">這是不買 Visit Busan Pass、單項付費的估算（住宿＋膠囊列車＋松島纜車＋汗蒸幕＋Arte Museum＋餐飲＋計程車中間值＋旅平險中間值）；如果改買 BIG3 通行證取代松島纜車等票券，總額會不太一樣，兩者是二選一，不會同時都花。計程車、旅平險都是抓區間中間值，實際會依你們狀況上下浮動；醫美因為變動太大沒有放進來。</p>
+</section>
+</div>
+
+<div class="band band-cream">
+<section id="pocketlist">
+  <div class="section-head"><div class="tag">Backup Options</div><h2>口袋名單</h2></div>
+  <p style="text-align:center; font-size:14px; color:#5c5a3e; margin-top:-16px; margin-bottom:20px;">還沒排進固定行程，哪天時間多、或想換掉某一餐時可以從這裡挑。編號對照上面的分區地圖。</p>
+  <div class="note-grid">
+    <details class="note-card">
+      <summary>西面／田浦（共10間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">☕ 咖啡廳</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/%EB%8D%B4%EB%B0%94%20%EC%A0%84%ED%8F%AC" target="_blank">덴바 denba（田浦）</a></li>
+      </ul>
+      <div class="pocket-group-label">🍽️ 美食</div>
+      <ul>
+      <li class="used-item"><a href="https://map.naver.com/p/search/%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EC%84%9C%EB%A9%B4" target="_blank">이재모피자 李在模披薩</a>・披薩 ✓已排進Day5候補</li>
+      <li><a href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EA%B0%80%20%EC%84%9C%EB%A9%B4" target="_blank">제주가 서면 濟州家</a>・濟州料理</li>
+      <li><a href="https://map.naver.com/p/search/%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%20%EC%98%A8%EC%A0%95%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC" target="_blank">야키토리 온정（溫情）</a>・日式燒鳥居酒屋</li>
+      <li><a href="https://map.naver.com/p/search/%EC%84%A4%EC%95%BC%EB%A9%B1%20%EC%84%9C%EB%A9%B4%EC%A7%81%EC%98%81%EC%A0%90" target="_blank">설야멱（雪夜覓）西面店</a>・熟成肉炭火燒烤（招牌等심덧살/갈매기살，서전로27 2樓）</li>
+      </ul>
+      <div class="pocket-group-label">🛍️ 選物</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/ma%20belle%20mignon%20%EC%84%9C%EC%A0%84%EB%A1%9C" target="_blank">ma belle mignon</a>・文具/杯盤/襪子</li>
+      <li><a href="https://map.naver.com/p/search/Love%20is%20Giving%20Heart%20Bear%20%EC%84%9C%EB%A9%B4" target="_blank">Love is Giving Heart Bear（西面店）</a>・娃娃/磁鐵/文具</li>
+      <li><a href="https://map.naver.com/p/search/Bracket%20Table%20%EC%A0%84%ED%8F%AC" target="_blank">Bracket Table</a>・餐具杯盤</li>
+      <li><a href="https://map.naver.com/p/search/AVIVERE%20%EC%84%9C%EB%A9%B4" target="_blank">AVIVERE</a>・化妝包/餐具/服飾/香氛</li>
+      <li><a href="https://map.naver.com/p/search/made%20by%20%EC%84%9C%EB%A9%B4%20%EB%AC%B8%EA%B5%AC" target="_blank">made by</a>・紙膠帶/貼紙/明信片</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>廣安里（共11間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">☕ 咖啡廳</div>
+      <ul>
+      <li class="used-item"><a href="https://map.naver.com/p/search/%EC%9B%8C%ED%82%B9%ED%99%80%EB%A6%AC%EB%8D%B0%EC%9D%B4%20%EA%B4%91%EC%95%88" target="_blank">Working Holiday</a>・早午餐 ✓已排進Day4</li>
+      <li class="used-item"><a href="https://map.naver.com/p/search/%EC%98%AC%EC%84%A0%EB%8D%B0%EC%9D%B4%EB%B2%A0%EC%9D%B4%EA%B8%80%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">All Sunday Bagel</a>・貝果早午餐 ✓已排進Day5</li>
+      <li><a href="https://map.naver.com/p/search/Smiths%20at%20Home%20%EC%88%98%EC%98%81%EA%B5%AC" target="_blank">Smiths at Home（스미스엣홈）</a>・吧台座位看沖煮，適合行程中轉快速充電（구락로43번길20-2，五-二12:00-20:00，週三四休）</li>
+      </ul>
+      <div class="pocket-group-label">🍽️ 美食</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/83%ED%95%B4%EC%B9%98%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">83 Haechi</a>・烤肉</li>
+      <li class="used-item"><a href="https://map.naver.com/p/search/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5" target="_blank">수변최고돼지국밥</a>・豬肉湯飯 ✓已排進Day1候補</li>
+      <li><a href="https://map.naver.com/p/search/%EC%9D%B4%EB%B0%95%EC%82%AC%20%EC%83%9D%EC%A2%85%EC%9D%B4%EC%98%A4%EA%B2%B9" target="_blank">이박사 생종이오겹</a>・烤肉</li>
+      <li><a href="https://map.naver.com/p/search/manku%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">manku</a>・居酒屋（關東煮，晚上6點~凌晨2點，湯可續）</li>
+      </ul>
+      <div class="pocket-group-label">🛍️ 選物</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/Scentica%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">Scentica</a>・香水店（廣安里限定款）</li>
+      <li><a href="https://map.naver.com/p/search/Cosy%20Mosy%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">Cosy Mosy</a>・生活雜貨（店內有兩隻貓，單價偏高）</li>
+      <li><a href="https://map.naver.com/p/search/Love%20is%20Giving%20Heart%20Bear%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">Love is Giving Heart Bear（廣安里店）</a>・娃娃/磁鐵/文具</li>
+      <li><a href="https://map.naver.com/p/search/Things%20of%20note%20%EA%B4%91%EC%95%88%EB%A6%AC" target="_blank">Things of note</a>・文具明信片</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>機張（共2間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">☕ 咖啡廳</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/Peak%20Square%20%EA%B8%B0%EC%9E%A5" target="_blank">Peak Square（피크스퀘어）</a>・海景咖啡廳，紅色幾何建築，麵包/美式評價不錯（기장해안로864，10:30-21:00，離熱鬧市區有段距離，注意往返交通）</li>
+      <li><a href="https://map.naver.com/p/search/OFF.O%20%EA%B8%B0%EC%9E%A5" target="_blank">OFF.O（오프오）</a>・就在Peak Square隔壁，室內外都看得到海，麵包飲品種類多（기장해안로860，11:00-21:00）</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>海雲台（共8間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">☕ 咖啡廳</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/%EB%B8%8C%EB%A1%9C%EB%8B%88%20%EC%B2%AD%EC%82%AC%ED%8F%AC" target="_blank">BRONI</a></li>
+      <li><a href="https://map.naver.com/p/search/%ED%9B%84%EC%A6%88%ED%9B%84%20%EB%AC%B4%EB%AC%B4%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%ED%95%B4%EC%9A%B4%EB%8C%80" target="_blank">Who's Who MUMU Bakery</a>・烘焙</li>
+      <li><a href="https://map.naver.com/p/search/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC%20%EB%A7%88%EB%A6%B0%EC%8B%9C%ED%8B%B0" target="_blank">MOMOS COFFEE 마린시티점</a>・跟Day2影島店不同分店</li>
+      <li><a href="https://map.naver.com/p/search/%EA%B9%8C%EC%82%AC%20%EB%B6%80%EC%82%AC%EB%85%B8%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90" target="_blank">CASA BUSANO 까사 부사노</a>・Espresso Bar，08:30-凌晨03:00可當酒吧</li>
+      </ul>
+      <div class="pocket-group-label">🍽️ 美食</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/%EA%B1%B0%EB%8C%80%EA%B3%B0%ED%83%95%20%ED%95%B4%EC%9A%B4%EB%8C%80" target="_blank">거대곰탕 巨大牛骨湯</a></li>
+      <li><a href="https://map.naver.com/p/search/%EC%B4%88%ED%95%84%EC%82%B4%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%ED%95%B4%EC%9A%B4%EB%8C%80" target="_blank">초필살돼지구이 超必殺烤豬皮</a></li>
+      <li><a href="https://map.naver.com/p/search/%ED%98%B8%EB%9E%91%EC%9D%B4%EC%A0%A4%EB%9D%BC%EB%96%A1%20%ED%95%B4%EC%9A%B4%EB%8C%80" target="_blank">호랑이젤라떡</a>・甜點</li>
+      <li><a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%AA%85%ED%92%88%ED%98%B8%EB%96%A1" target="_blank">해운대명품호떡</a>・街頭小吃</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>札嘎其（共1間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">🍽️ 美食</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/%EB%B3%B4%EB%B0%B0%EC%83%81%ED%9A%8C%20%EC%9E%90%EA%B0%88%EC%B9%98" target="_blank">보배상회 Bobae Seafood 85.87</a>・海鮮</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>江西區（未編號，共1間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">☕ 咖啡廳</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/VIAGGIO%20%EB%B9%84%EC%95%84%EC%A1%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC" target="_blank">VIAGGIO（비아조）</a>・洛東江畔綠意咖啡廳，戶外座位面河景（부산 강서구 식만로164，10:00-22:00）</li>
+      </ul>
+      <p style="margin-top:8px; font-size:13px; color:#8a7355;">⚠️ 位置偏西邊，離廣安里、影島等其他行程地點都很遠（靠近金海機場一帶），不在原本六個分區的順路範圍內，需要另外排一趟專程過去，建議先確認交通方式跟時間再排進行程。</p>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>門峴洞（未編號，共1間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">🍽️ 美食</div>
+      <ul>
+      <li><a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%AC%B8%ED%98%84%EB%8F%99" target="_blank">대구돼지국밥</a>・豬肉湯飯</li>
+      </ul>
+      <p style="margin-top:8px; font-size:13px; color:#8a7355;">不在前面六個分區範圍內，離廣安里／水營一帶較近。</p>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>選物店（區域未確認，共4間）</summary>
+      <div class="card-body">
+      <div class="pocket-group-label">🛍️ 選物</div>
+      <ul>
+      <li>ete objet shop・手繪陶瓷小物</li>
+      <li>Stellaria・手作杯盤</li>
+      <li>Artbox 連鎖・文創小物（連鎖店，多分店，無法指定單一分區）</li>
+      <li>panier・生活用品（帆布袋）</li>
+      </ul>
+      <p style="margin-top:8px; font-size:13px; color:#8a7355;">這4間查不到明確地址。如果你知道在哪一區，可以再告訴我補上。</p>
+      </div>
+    </details>
+  </div>
+  <p class="budget-note" style="text-align:center;">灰色文字＋✓標記的是已經排進正式行程的項目，其餘是還沒用到的備案；地址、營業時間還沒一一查證，排進行程前建議先用 Naver Map 確認現況。</p>
+</section>
+</div>
+
+<div class="band band-teal">
+<section id="notes">
+  <div class="section-head"><div class="tag">Before You Go</div><h2>注意事項</h2></div>
+  <div class="note-grid">
+    <details class="note-card">
+      <summary>插座與電源</summary>
+      <div class="card-body">
+      <ul><li>韓國插座為圓腳規格，跟台灣不同，建議自備轉接頭</li><li>吹風機、電捲棒等高功率電器出發前先確認是否支援220V</li><li>行動電源需隨身攜帶，不可託運或放行李架</li></ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>交通提醒</summary>
+      <div class="card-body">
+      <ul><li>下班尖峰時段建議改搭地鐵，計程車容易塞車</li><li>膠囊列車務必提前預約，現場也有少量票但容易被搶完</li><li>12/2影島回廣安里車程較長（約40-60分鐘），記得抓時間，晚上回飯店休息</li></ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>天氣與臨時異動</summary>
+      <div class="card-body">
+      <ul><li>無人機秀遇雨或強風可能取消或延期，出發前一天上官網確認</li><li>12月釜山夜晚偏冷，晚上看秀建議多帶保暖衣物</li></ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>現金與支付</summary>
+      <div class="card-body">
+      <ul><li>部分小吃店、傳統市場攤位不一定收卡，建議隨身備少量現金</li><li>WOWPASS 之類的多功能卡可當交通卡＋付款卡使用</li></ul>
+      </div>
+    </details>
+    <details class="note-card">
+      <summary>入境台灣・購物檢查</summary>
+      <div class="card-body">
+      <ul><li>怕買到不能帶回台灣的食品/商品，可以在搜尋引擎搜尋「台灣入境 AI 放大鏡」（不是App，是網頁工具），上傳商品包裝照片讓AI幫忙判斷能不能帶回台灣</li></ul>
+      </div>
+    </details>
+  </div>
+</section>
+</div>
+
+<div class="band band-cream">
+<section id="apps">
+  <div class="section-head"><div class="tag">Apps</div><h2>行程必備 APP</h2></div>
+  <div class="note-grid">
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#03c75a;">🗺️</div><h4>Naver Map</h4></summary>
+      <div class="card-body">
+      <p>韓國在地地圖，精準度比 Google Map 高，找路、查公車、查地鐵轉乘都靠它。</p>
+      <a class="store-btn" href="https://apps.apple.com/kr/app/%EB%84%A4%EC%9D%B4%EB%B2%84%EC%A7%80%EB%8F%84-%EC%9E%A5%EC%86%8C%EC%9D%98-%EB%B0%9C%EA%B2%AC%EA%B3%BC-%EC%98%88%EC%95%BD-%EB%82%B4%EB%B9%84%EA%B2%8C%EC%9D%B4%EC%85%98/id311867728" target="_blank">App Store ↗</a>
+      <ul style="margin-top:12px;">
+        <li><strong>出發前先下載好</strong>：介面可切換英文，巷弄地址、公車路線幾乎都要靠它</li>
+        <li><strong>搜尋地點</strong>：貼中文店名或韓文原名搜尋，會顯示營業時間、電話、實景照片</li>
+        <li><strong>查地鐵轉乘</strong>：點選路線會顯示哪一節車廂離出口/轉乘電梯最近，也能查末班車時間</li>
+        <li><strong>公車路線</strong>：搜起訖點選大眾運輸，會列出公車號碼、預估到站時間與步行接駁</li>
+        <li><strong>離線使用</strong>：行前先把常去區域地圖快取，避免現場網路不穩</li>
+        <li><strong>找廁所</strong>：搜尋「TOILET」或「공용화장실」直接找附近公共廁所</li>
+        <li><strong>避開樓梯</strong>：規劃路線可設定「排除樓梯」，拖行李時很實用</li>
+      </ul>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#03c75a;">🌐</div><h4>Papago</h4></summary>
+      <div class="card-body">
+      <p>Naver出的翻譯App，中韓翻譯比一般翻譯軟體準確，拍照翻菜單、路牌很方便。</p>
+      <a class="store-btn" href="https://apps.apple.com/us/app/naver-papago-ai-translator/id1147874819" target="_blank">App Store ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#f9d900; color:#3c1e1e;">🚕</div><h4>Kakao T</h4></summary>
+      <div class="card-body">
+      <p>韓國最主流的叫車App，尖峰時段路上塞車嚴重時可以搭配地鐵交替使用。</p>
+      <a class="store-btn" href="https://apps.apple.com/kr/app/%EC%B9%B4%EC%B9%B4%EC%98%A4-t-%ED%83%9D%EC%8B%9C-%EB%8C%80%EB%A6%AC-%EC%A3%BC%EC%B0%A8-%EB%B0%94%EC%9D%B4%ED%81%AC-%ED%95%AD%EA%B3%B5-%ED%80%B5/id981110422" target="_blank">App Store ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#ff7a59;">💳</div><h4>WOWPASS</h4></summary>
+      <div class="card-body">
+      <p>可當交通卡＋付款卡，也能存錢、提領台幣，出發前先下載App，到當地機台開卡。</p>
+      <a class="store-btn" href="https://apps.apple.com/us/app/wowpass-go-cashless-in-korea/id1626691440" target="_blank">App Store ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#1b2a4a;">🎫</div><h4>Visit Busan Pass</h4></summary>
+      <div class="card-body">
+      <p>若有買通行證，下載這個App登錄卡號同步，進景點出示App內QR Code。記得選電子版，實體卡目前暫停銷售。</p>
+      <a class="store-btn" href="https://apps.apple.com/tw/app/visit-busan-pass/id1665823358" target="_blank">App Store ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#3f8f86;">🍽️</div><h4>캐치테이블 Catch Table</h4></summary>
+      <div class="card-body">
+      <p>韓國許多餐廳用這個做現場排隊或遠端候位，建議出發前先在台灣下載並註冊好帳號。</p>
+      <a class="store-btn" href="https://apps.apple.com/us/app/%EC%BA%90%EC%B9%98%ED%85%8C%EC%9D%B4%EB%B8%94/id1485193566" target="_blank">App Store ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#25395c;">🚋</div><h4>블루라인파크（膠囊列車訂票）</h4></summary>
+      <div class="card-body">
+      <p>沒有獨立App，需透過官網訂票。這週（11/30–12/6）的票 <strong>11/3（二）07:00</strong> 開賣。</p>
+      <a class="store-btn disabled" href="https://www.bluelinepark.com/booking.do" target="_blank">官網訂票 ↗</a>
+      </div>
+    </details>
+    <details class="note-card app-card">
+      <summary class="app-head"><div class="app-icon" style="background:#8a7c6d;">🧳</div><h4>地鐵置物櫃查詢</h4></summary>
+      <div class="card-body">
+      <p>可查全韓國地鐵站置物櫃即時空位跟尺寸，App名稱依地區版本可能不同，建議到當地App Store搜尋「지하철 물품보관함」確認。</p>
+      <span class="store-btn disabled">連結待確認</span>
+      </div>
+    </details>
+  </div>
+</section>
+</div>
+
+<footer>釜山 12/1–12/6 行程 · 內容持續更新中</footer>
+
+<script>
+  function updateCountdown(){
+    const target = new Date('2026-12-01T08:50:00.000Z'); // 12/1 16:50 台北時間
+    const now = new Date();
+    const diffMs = target - now;
+    if(diffMs <= 0){
+      document.getElementById('countdownBlocks').innerHTML = '<div style="font-family:\'Playfair Display\',serif; font-weight:900; font-size:20px; color:var(--accent-dark);">🎉 出發日到了！</div>';
+      return;
+    }
+    const days = Math.floor(diffMs / 86400000);
+    const hours = Math.floor((diffMs % 86400000) / 3600000);
+    const mins = Math.floor((diffMs % 3600000) / 60000);
+    const secs = Math.floor((diffMs % 60000) / 1000);
+    document.getElementById('cdDays').textContent = String(days).padStart(2,'0');
+    document.getElementById('cdHours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cdMins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cdSecs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  document.getElementById('dayTabs').addEventListener('click', function(e){
+    if(!e.target.classList.contains('day-tab-btn')) return;
+    const day = e.target.getAttribute('data-day');
+    document.querySelectorAll('.day-tab-btn').forEach(b => b.classList.toggle('active', b === e.target));
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.toggle('active', p.getAttribute('data-day') === day));
+  });
+</script>
+
+</body>
+</html>
